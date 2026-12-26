@@ -1,5 +1,5 @@
 ---
-title: 테니스의 기초3
+title: 테니스의 기초
 subtitle: 3. 포핸드
 date: 2026-12-19
 tags: [테니스, 운동]

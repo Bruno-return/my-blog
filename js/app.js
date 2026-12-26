@@ -235,11 +235,11 @@ function renderPost(posts, slug) {
   const navLink = (target, label, cls) =>
     target
       ? `<a class="${cls}" href="${escapeHtml(postHref(target.slug))}">
-           <span class="label">${label}</span>${escapeHtml(target.title)}
+           <span class="label">${label}</span>${escapeHtml(target.title)}${subtitleHtml(target)}
          </a>`
       : '';
 
-  setTitle(post.title);
+  setTitle(post.subtitle ? `${post.title} - ${post.subtitle}` : post.title);
   app.innerHTML = `
     <article class="post">
       <header class="post-header">
