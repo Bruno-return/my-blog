@@ -236,6 +236,8 @@ main:focus {
 
 .home-banner {
   position: relative;
+  display: grid;
+  grid-template: 100% / 1fr 1fr;
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 12px;
@@ -246,23 +248,31 @@ main:focus {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
-  object-position: 75% 50%;
+}
+
+.home-banner-portrait {
+  object-position: 45% 50%;
+}
+
+.home-banner-serve {
+  object-position: 68% 50%;
 }
 
 .home-banner::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--banner-shade), transparent 65%);
+  inset: 0 50% 0 0;
+  background: linear-gradient(to top, var(--banner-shade), transparent 55%);
 }
 
 .home-banner-text {
   position: absolute;
   z-index: 1;
-  left: 20px;
-  bottom: 20px;
-  max-width: 48%;
+  left: 16px;
+  bottom: 14px;
+  max-width: calc(50% - 24px);
   color: var(--banner-text);
 }
 
@@ -676,8 +686,9 @@ th {
   }
 
   .home-banner-text {
-    left: 32px;
-    bottom: 28px;
+    left: 24px;
+    bottom: 20px;
+    max-width: calc(50% - 40px);
   }
 
   .home-banner-title {
