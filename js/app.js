@@ -196,9 +196,11 @@ function postListHtml(posts) {
 
 // ===== 페이지 =====
 
-// index.html의 <template id="app-cards">에 있는 미니 웹앱 카드
-function appCardsHtml() {
-  const template = document.getElementById('app-cards');
+// index.html의 <template>에 적어 둔 화면 조각
+//   home-intro  배너와 프로필
+//   app-cards   미니 웹앱 카드
+function templateHtml(id) {
+  const template = document.getElementById(id);
   return template ? template.innerHTML : '';
 }
 
@@ -206,7 +208,8 @@ function renderHome(posts) {
   setTitle('');
   if (!posts.length) {
     app.innerHTML = `
-      ${appCardsHtml()}
+      ${templateHtml('home-intro')}
+      ${templateHtml('app-cards')}
       <div class="notice">
         <h1>아직 글이 없어요</h1>
         <p><code>posts/</code> 폴더에 마크다운 글을 추가하고 <code>posts/index.json</code>에 파일 이름을 등록해 주세요.</p>
@@ -214,7 +217,8 @@ function renderHome(posts) {
     return;
   }
   app.innerHTML = `
-    ${appCardsHtml()}
+    ${templateHtml('home-intro')}
+    ${templateHtml('app-cards')}
     <h1 class="page-heading">최근 글</h1>
     <p class="page-sub">글 ${posts.length}개</p>
     ${postListHtml(posts)}`;
