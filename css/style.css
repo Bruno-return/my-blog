@@ -269,6 +269,15 @@ main:focus {
   text-decoration: none;
 }
 
+/* 큰 제목 아래의 작은 제목 */
+.post-subtitle {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
 .post-item-desc {
   margin: 8px 0 0;
   color: var(--muted);

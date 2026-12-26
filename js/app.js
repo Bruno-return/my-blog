@@ -68,6 +68,7 @@ function toPost(file, meta, body) {
   return {
     slug,
     title: meta.title || slug,
+    subtitle: meta.subtitle || '',
     date: meta.date || '',
     time: date ? date.getTime() : 0,
     dateLabel: date ? formatDate(date) : '',
@@ -172,13 +173,18 @@ function metaHtml(post) {
   return `<div class="post-meta">${time}${tagsHtml(post.tags)}</div>`;
 }
 
+// 작은 제목(front matter의 subtitle)이 있는 글에만 표시합니다.
+function subtitleHtml(post) {
+  return post.subtitle ? `<span class="post-subtitle">${escapeHtml(post.subtitle)}</span>` : '';
+}
+
 function postListHtml(posts) {
   const items = posts
     .map(
       (post) => `
       <li class="post-item">
         <article>
-          <h2 class="post-item-title"><a href="${escapeHtml(postHref(post.slug))}">${escapeHtml(post.title)}</a></h2>
+          <h2 class="post-item-title"><a href="${escapeHtml(postHref(post.slug))}">${escapeHtml(post.title)}${subtitleHtml(post)}</a></h2>
           ${metaHtml(post)}
           ${post.description ? `<p class="post-item-desc">${escapeHtml(post.description)}</p>` : ''}
         </article>
@@ -237,7 +243,7 @@ function renderPost(posts, slug) {
   app.innerHTML = `
     <article class="post">
       <header class="post-header">
-        <h1 class="post-title">${escapeHtml(post.title)}</h1>
+        <h1 class="post-title">${escapeHtml(post.title)}${subtitleHtml(post)}</h1>
         ${metaHtml(post)}
       </header>
       <div class="post-content">${content}</div>
