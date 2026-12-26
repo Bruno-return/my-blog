@@ -1,0 +1,37 @@
+/* 원본 스타일에서 달라지는 것만 적는다 */
+
+/* 310px 카드(iframe) 안에서도 가로로 넘치지 않게 한다 */
+html, body { min-width: 0; }
+.live-rail, .main-stack, .console-body, .console-log { grid-template-columns: minmax(0, 1fr); }
+.console-line p { overflow-wrap: anywhere; }
+.integration-row b { flex: none; }
+.integration-row .mini-badge { white-space: normal; }
+
+@media (max-width: 1100px) {
+  .live-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* "전체 보기"에서는 지도 위를 세로로 쓸어도 페이지가 스크롤된다 */
+.world-viewport.is-fit { touch-action: pan-y; }
+
+/* iOS가 입력창을 누를 때 화면을 확대하지 않게 한다 */
+@media (pointer: coarse) {
+  .console-input input { font-size: 16px; }
+}
+
+/* 낮은 iframe에서도 모달 전체를 볼 수 있게 한다 */
+.modal-backdrop { overflow-y: auto; }
+
+.toggle-on.off { background: #fff; }
+
+/* 설정 오류 안내 */
+.config-error ul { display: grid; gap: 8px; margin: 12px 0; }
+.config-error li { padding: 10px 12px; border: 1.5px dashed var(--pink-line); border-radius: 9px; background: #fff5fa; font-size: 13px; overflow-wrap: anywhere; }
+
+/* 화면 밖에 있을 때는 애니메이션도 쉰다 */
+body.is-asleep *, body.is-asleep *::before, body.is-asleep *::after {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AI Company — 나의 AI 사무실</title>
+  <meta name="description" content="12개 AI 팀이 조사·기획·제작·보고까지 돌아가는 1인 크리에이터용 AI 오피스">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@600;900&display=swap">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/globals.css">
+  <link rel="stylesheet" href="./css/office.css">
+  <link rel="stylesheet" href="./css/shell.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <!-- data-ref가 붙은 자리는 js가 값을 채운다. 회사 이름과 문구는 js/config.js에서 바꾼다. -->
+  <main class="page-shell">
+    <div class="wrap">
+      <nav class="app-nav" aria-label="AI Company 화면 전환">
+        <div class="brand-chip">
+          <span data-ref="logo"></span>
+          <b data-ref="companyName"></b>
+        </div>
+        <div class="nav-tabs">
+          <button type="button" class="active" data-ref="tabLive">🎮 라이브 오피스</button>
+          <button type="button" data-ref="tabDashboard">📊 대시보드</button>
+          <button type="button" class="todo-tab" data-ref="tabTodo">📋 대표 할 일 <i data-ref="todoCount">0</i></button>
+        </div>
+      </nav>
+
+      <!-- 라이브 오피스 -->
+      <div data-ref="liveView">
+        <header class="live-hero">
+          <div>
+            <p class="eyebrow">LIVE OFFICE · <span data-ref="staffCount"></span> AI STAFF · REAL-TIME</p>
+            <h1><span data-ref="titlePrefix"></span> <em class="highlight" data-ref="titleAccent"></em></h1>
+            <p>출근하고, 자리에서 일하고, 회의실에 모여 회의하고, 대표실로 보고하러 갑니다.</p>
+          </div>
+          <div class="live-clock">
+            <span>SEOUL</span>
+            <b data-ref="clock">07:00</b>
+            <small data-ref="phase"></small>
+          </div>
+        </header>
+
+        <section class="live-bar">
+          <button type="button" class="btn btn-primary" data-ref="start">오늘 업무 시작하기</button>
+          <button type="button" class="btn btn-ghost" data-ref="pause">⏸ 일시정지</button>
+          <div class="speed-wrap">
+            <span class="speed-label" title="시뮬레이션 전체(걷기·업무·대사)가 함께 빨라져요. 실제 외부 작업 속도와는 무관합니다.">재생 속도</span>
+            <div class="speed-group" role="group" aria-label="재생 속도">
+              <button type="button" data-speed="1" title="말풍선 읽기·화면녹화용">1x</button>
+              <button type="button" data-speed="2" title="기본">2x</button>
+              <button type="button" data-speed="4" title="결과만 빠르게">4x</button>
+              <button type="button" class="skip" data-ref="skip" title="대표님이 결정할 일이 생길 때까지 단숨에 건너뜁니다" disabled>⏭ 결정까지</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost on" data-ref="follow">🎥 자동 추적 ON</button>
+          <button type="button" class="btn btn-ghost publish-btn" data-ref="publish" title="지금은 껍데기라 외부로 보내지 않습니다">📤 보고 발행</button>
+          <div class="live-progress">
+            <span data-ref="progressText"></span>
+            <i><b data-ref="progressBar"></b></i>
+          </div>
+          <div class="live-counts">
+            <span class="lc on-duty" data-ref="onDuty"></span>
+            <span class="lc done" data-ref="countDone"></span>
+            <span class="lc working" data-ref="countWorking"></span>
+            <span class="lc blocked" data-ref="countBlocked"></span>
+          </div>
+        </section>
+
+        <section class="live-grid">
+          <div class="world-frame">
+            <div class="world-viewport is-fit" data-ref="viewport"></div>
+          </div>
+
+          <aside class="live-rail">
+            <section class="win rail-card console-card" id="ceo-console">
+              <div class="win-bar">
+                <span>🎤 ceo.console — 대표 지시창</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body console-body">
+                <div class="console-status">
+                  <span class="mini-badge mint" data-ref="focusBadge">평시 운영</span>
+                  <span class="mini-badge lav" data-ref="orderBadge" hidden>지시 처리 중…</span>
+                </div>
+                <div class="console-log" data-ref="chat"></div>
+                <div class="console-quick" data-ref="quick"></div>
+                <form class="console-input" data-ref="form">
+                  <input data-ref="input" maxlength="200" autocomplete="off" placeholder="예: 캐러셀팀 지금 뭐해? / 왜 늦어져?" aria-label="대표 지시 입력">
+                  <button type="submit">지시</button>
+                </form>
+              </div>
+            </section>
+
+            <section class="win rail-card" id="ceo-approval">
+              <div class="win-bar">
+                <span>✅ ceo.approval</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body approval-body pending" data-ref="approvalPending" hidden>
+                <div class="approval-top">
+                  <span class="mini-badge yellow" data-ref="proposalBadge"></span>
+                  <span class="score blink">결재 대기</span>
+                </div>
+                <h3 data-ref="proposalTitle"></h3>
+                <p data-ref="proposalWaiting"></p>
+                <div class="reason-list" data-ref="proposalReasons"></div>
+                <button type="button" class="btn approve-button" data-ref="approve">이 콘텐츠 승인하기</button>
+              </div>
+              <div class="win-body approval-body" data-ref="approvalIdle">
+                <div class="approval-top">
+                  <span class="mini-badge mint" data-ref="approvalBadge"></span>
+                </div>
+                <h3 data-ref="approvalTitle"></h3>
+                <p data-ref="approvalText"></p>
+              </div>
+            </section>
+
+            <section class="win rail-card feed-card">
+              <div class="win-bar">
+                <span>📡 live.feed</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body feed-body">
+                <div class="feed-now" data-ref="meeting" hidden></div>
+                <ul class="feed-list" data-ref="feed"></ul>
+              </div>
+            </section>
+
+            <section class="win rail-card">
+              <div class="win-bar">
+                <span>👥 staff.roster</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body roster-body" data-ref="roster"></div>
+            </section>
+          </aside>
+        </section>
+      </div>
+
+      <!-- 대시보드 -->
+      <div data-ref="dashboardView" hidden>
+        <header class="win hero">
+          <div class="win-bar">
+            <span data-ref="windowLabel"></span>
+            <span class="window-controls" aria-hidden="true">—　▢　✕</span>
+          </div>
+          <div class="hero-body">
+            <div class="hero-copy">
+              <p class="eyebrow">TODAY · 07:00 START</p>
+              <h1>오늘 회사가 어떻게 움직이는지 <em class="highlight">한눈에</em> 보여드려요</h1>
+              <p data-ref="heroText"></p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-ref="start">오늘 업무 시작하기</button>
+              <span class="trust-copy">실제 전송·게시·결제는 대표 승인 후 진행해요</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="오늘 업무 요약">
+          <article class="metric yellow"><span>AI 직원</span><strong data-ref="metricStaff"></strong><small>STAFF</small></article>
+          <article class="metric mint"><span>완료</span><strong data-ref="metricDone">0</strong><small>DONE</small></article>
+          <article class="metric pink"><span>진행 중</span><strong data-ref="metricWorking">0</strong><small>WORKING</small></article>
+          <article class="metric lav"><span>대표 확인</span><strong data-ref="metricApproval">0</strong><small>APPROVAL</small></article>
+          <article class="metric white"><span>연동 대기</span><strong data-ref="metricBlocked">0</strong><small>WAITING</small></article>
+        </section>
+
+        <section class="workspace">
+          <aside class="side-stack">
+            <section class="win">
+              <div class="win-bar">
+                <span>⚡ automation.status</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body">
+                <div class="schedule-card">
+                  <div>
+                    <span class="tiny-label">NEXT RUN</span>
+                    <strong>매일 오전 7:00</strong>
+                    <p>자동 실행은 연결 전이에요. 버튼으로 시작해요</p>
+                  </div>
+                  <span class="toggle-on off">OFF</span>
+                </div>
+                <div class="flow-list" data-ref="flow"></div>
+              </div>
+            </section>
+
+            <section class="win">
+              <div class="win-bar">
+                <span>🔗 integrations.link</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body integration-list" data-ref="integrations"></div>
+            </section>
+          </aside>
+
+          <div class="main-stack">
+            <section class="win">
+              <div class="win-bar">
+                <span>🏢 team_office.board</span>
+                <span class="window-controls">—　▢　✕</span>
+              </div>
+              <div class="win-body">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow">LIVE OFFICE</p>
+                    <h2>12개 부서 · 팀장 12명 근무 현황</h2>
+                  </div>
+                  <div class="filter-tabs" role="group" aria-label="팀 상태 필터" data-ref="filters"></div>
+                </div>
+                <div class="team-grid" data-ref="teams"></div>
+              </div>
+            </section>
+
+            <section class="two-col">
+              <section class="win">
+                <div class="win-bar">
+                  <span>✅ ceo.approval</span>
+                  <span class="window-controls">—　▢　✕</span>
+                </div>
+                <div class="win-body approval-body">
+                  <div class="approval-top">
+                    <span class="mini-badge yellow">TOP 1 제안</span>
+                    <span class="score" data-ref="score"></span>
+                  </div>
+                  <h3 data-ref="proposalTitle"></h3>
+                  <p data-ref="proposalText"></p>
+                  <button type="button" class="btn approve-button" data-ref="approve" disabled>대기 중인 안건 없음</button>
+                </div>
+              </section>
+
+              <section class="win secretary">
+                <div class="win-bar">
+                  <span>📋 kim_secretary.brief</span>
+                  <span class="window-controls">—　▢　✕</span>
+                </div>
+                <div class="win-body">
+                  <p class="brief-date" data-ref="briefDate"></p>
+                  <h3 data-ref="briefTitle"></h3>
+                  <ul>
+                    <li><span class="dot green"></span><span data-ref="briefPhase"></span></li>
+                    <li><span class="dot green" data-ref="briefDot"></span><span data-ref="briefApproval"></span></li>
+                    <li><span class="dot gray"></span><span>외부 서비스 연동 대기</span></li>
+                  </ul>
+                  <div class="decision-box">
+                    <span class="tiny-label">대표님이 오늘 결정할 1개</span>
+                    <strong data-ref="briefDecision"></strong>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </section>
+
+        <section class="win storage">
+          <div class="win-bar">
+            <span>📦 result_storage</span>
+            <span class="window-controls">—　▢　✕</span>
+          </div>
+          <div class="win-body">
+            <div class="section-heading" data-ref="storageHeading">
+              <div>
+                <p class="eyebrow">RECENT OUTPUTS · 예시</p>
+                <h2>결과물 창고</h2>
+              </div>
+            </div>
+            <div class="result-table" data-ref="outputs">
+              <div class="result-row header"><span>결과물</span><span>담당팀</span><span>상태</span><span>바로가기</span></div>
+            </div>
+          </div>
+        </section>
+
+        <p class="dash-note" data-ref="dashNote"></p>
+      </div>
+
+      <footer>
+        이 툴은 갓생맘 🎀이 만들었어요
+        <br>
+        <a href="https://www.instagram.com/godseng.mom/" target="_blank" rel="noreferrer">📷 @godseng.mom — 더 많은 크리에이터 툴 보러가기 →</a>
+        <br>© godseng.mom · 자유롭게 쓰되 무단 재판매 금지
+      </footer>
+    </div>
+
+    <!-- 직원 프로필 -->
+    <div class="modal-backdrop" data-ref="profile" hidden>
+      <section class="win team-modal" role="dialog" aria-modal="true" data-ref="dialog">
+        <div class="win-bar">
+          <span>👤 employee_profile.exe</span>
+          <button type="button" class="window-close" aria-label="프로필 닫기" data-close>✕</button>
+        </div>
+        <div class="win-body employee-profile">
+          <div class="profile-top" data-ref="top">
+            <div>
+              <span class="status-pill working" data-ref="status"></span>
+              <h2><span data-ref="name"></span><small data-ref="callsign"></small></h2>
+              <p data-ref="role"></p>
+            </div>
+          </div>
+          <div class="profile-task">
+            <span class="tiny-label">지금 하는 일</span>
+            <strong data-ref="task"></strong>
+            <span class="profile-progress" data-ref="progress" hidden><i data-ref="progressBar"></i></span>
+          </div>
+          <div class="report-box">
+            <span class="tiny-label">한마디</span>
+            <strong data-ref="speech"></strong>
+          </div>
+          <div class="profile-actions">
+            <button type="button" class="btn btn-primary" data-ref="ask">🎤 지금 뭐 하는지 물어보기</button>
+            <button type="button" class="text-button" data-close>닫기</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 하루 끝 브리핑 -->
+    <div class="modal-backdrop" data-ref="briefing" hidden>
+      <section class="win team-modal" role="dialog" aria-modal="true" data-ref="dialog">
+        <div class="win-bar">
+          <span>📋 kim_secretary.brief</span>
+          <button type="button" class="window-close" aria-label="브리핑 닫기" data-close>✕</button>
+        </div>
+        <div class="win-body">
+          <p class="brief-date" data-ref="date"></p>
+          <h3>대표님, 오늘 회사 업무가 정리됐어요.</h3>
+          <ul>
+            <li><span class="dot green"></span><span data-ref="done"></span></li>
+            <li><span class="dot green"></span>대표 승인 1건 반영 — TOP 1 콘텐츠 제작 완료</li>
+            <li><span class="dot gray"></span><span data-ref="blocked"></span></li>
+          </ul>
+          <div class="decision-box">
+            <span class="tiny-label">오늘 대표님이 결정할 것</span>
+            <strong>없습니다. 내일 07:00에 다시 출근할게요 ✨</strong>
+          </div>
+          <button type="button" class="btn btn-primary" data-close>확인</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" role="status" data-ref="toast"></div>
+  </main>
+</body>
+</html>
